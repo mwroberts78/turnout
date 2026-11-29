@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { emailDeliveryMode } from '@/lib/email/config';
-import { sendEmail } from '@/lib/email/send';
+import { isUndeliverable, sendEmail } from '@/lib/email/send';
 
 const resendSend = vi.hoisted(() => vi.fn());
 
@@ -16,7 +16,7 @@ vi.mock('@/lib/email/config', async (importOriginal) => ({
 }));
 
 const message = {
-  to: 'avery@example.com',
+  to: 'avery@turnout-demo.dev',
   subject: 'Hello',
   html: '<p>Hi</p>',
   text: 'Hi',
@@ -36,7 +36,7 @@ describe('sendEmail', () => {
 
     expect(resendSend).not.toHaveBeenCalled();
     expect(info).toHaveBeenCalledWith(
-      expect.stringContaining('to=avery@example.com subject="Hello"'),
+      expect.stringContaining('to=avery@turnout-demo.dev subject="Hello"'),
     );
   });
 
@@ -60,5 +60,39 @@ describe('sendEmail', () => {
     });
 
     await expect(sendEmail(message)).rejects.toThrow('Invalid recipient');
+  });
+
+  it('never sends to reserved test domains, even in resend mode', async () => {
+    vi.mocked(emailDeliveryMode).mockReturnValue('resend');
+    vi.spyOn(console, 'info').mockImplementation(() => {});
+
+    await sendEmail({ ...message, to: 'jordan.alvarez@example.com' });
+
+    expect(resendSend).not.toHaveBeenCalled();
+  });
+});
+
+describe('isUndeliverable', () => {
+  it('matches reserved test domains and their subdomains', () => {
+    for (const address of [
+      'a@example.com',
+      'a@mail.example.org',
+      'a@demo.invalid',
+      'a@site.test',
+      'A@EXAMPLE.NET',
+    ]) {
+      expect(isUndeliverable(address)).toBe(true);
+    }
+  });
+
+  it('allows real domains, including ones that merely contain "example"', () => {
+    for (const address of [
+      'a@gmail.com',
+      'a+demo@gmail.com',
+      'a@myexample.com',
+      'a@example.company',
+    ]) {
+      expect(isUndeliverable(address)).toBe(false);
+    }
   });
 });
