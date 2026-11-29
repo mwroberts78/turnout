@@ -1,3 +1,5 @@
+import type { DemoImage } from './demoImages';
+
 // Content for the capstone demo. Dates are offsets from the day the seed runs
 // so the demo never goes stale: negative days are in the past.
 
@@ -47,6 +49,8 @@ export type DemoOpportunity = {
   description: string;
   opportunityType: 'in-person' | 'virtual' | 'skills-based';
   location: string | null;
+  // Leave out to show the colored type placeholder instead of a photo.
+  image?: DemoImage;
   // Days from today and local start hour (in DEMO_TIME_ZONE for located
   // opportunities, UTC-equivalent for virtual ones).
   day: number;
@@ -67,6 +71,7 @@ export const demoOpportunities: DemoOpportunity[] = [
   // Week of Service: upcoming, grouped in a project.
   {
     title: 'Food bank sorting and packing',
+    image: 'donation-sorting',
     description:
       'Sort donated food, check dates, and pack boxes for families. Closed-toe shoes required.',
     opportunityType: 'in-person',
@@ -82,6 +87,7 @@ export const demoOpportunities: DemoOpportunity[] = [
   },
   {
     title: 'Habitat build day',
+    image: 'house-build',
     description:
       'Help frame walls and install siding on a Habitat for Humanity home. No experience needed; crew leaders will teach you.',
     opportunityType: 'in-person',
@@ -97,6 +103,7 @@ export const demoOpportunities: DemoOpportunity[] = [
   },
   {
     title: 'Senior center game afternoon',
+    image: 'senior-support',
     description:
       'Play cards, board games, and trivia with residents. Bring your best stories.',
     opportunityType: 'in-person',
@@ -110,6 +117,7 @@ export const demoOpportunities: DemoOpportunity[] = [
   },
   {
     title: 'Resume reviews for job seekers',
+    image: 'skills-consulting',
     description:
       'Review resumes one-on-one over video with clients from the workforce center.',
     opportunityType: 'virtual',
@@ -123,6 +131,7 @@ export const demoOpportunities: DemoOpportunity[] = [
   },
   {
     title: 'Riverbank tree planting',
+    image: 'community-garden',
     description:
       'Plant native saplings along the river trail. Gloves and tools provided.',
     opportunityType: 'in-person',
@@ -140,6 +149,7 @@ export const demoOpportunities: DemoOpportunity[] = [
   // Other upcoming opportunities.
   {
     title: 'Coding club mentor',
+    image: 'skills-consulting',
     description:
       'Help middle schoolers debug their first games in Scratch and Python.',
     opportunityType: 'skills-based',
@@ -152,6 +162,7 @@ export const demoOpportunities: DemoOpportunity[] = [
   },
   {
     title: 'Virtual ESL conversation practice',
+    image: 'virtual-session',
     description:
       'Chat with adult English learners in small video breakout rooms.',
     opportunityType: 'virtual',
@@ -164,6 +175,7 @@ export const demoOpportunities: DemoOpportunity[] = [
   },
   {
     title: 'Animal shelter walk and socialize',
+    image: 'animal-shelter',
     description: 'Walk dogs and socialize cats waiting for their new homes.',
     opportunityType: 'in-person',
     location: 'Second Chance Animal Shelter',
@@ -201,6 +213,7 @@ export const demoOpportunities: DemoOpportunity[] = [
   // Community Cleanup Month: past, grouped in a project.
   {
     title: 'Lakeside park cleanup',
+    image: 'outdoor-cleanup',
     description: 'Pick up litter and clear brush around the lake loop.',
     opportunityType: 'in-person',
     location: 'Lakeside Park, north lot',
@@ -215,6 +228,7 @@ export const demoOpportunities: DemoOpportunity[] = [
   },
   {
     title: 'Schoolyard garden refresh',
+    image: 'community-garden',
     description: 'Weed, mulch, and replant the elementary school garden beds.',
     opportunityType: 'in-person',
     location: 'Oakwood Elementary',
@@ -229,6 +243,7 @@ export const demoOpportunities: DemoOpportunity[] = [
   },
   {
     title: 'River trail litter sweep',
+    image: 'outdoor-cleanup',
     description: 'Walk the river trail and collect trash and recycling.',
     opportunityType: 'in-person',
     location: 'Riverside Trailhead',
@@ -244,6 +259,7 @@ export const demoOpportunities: DemoOpportunity[] = [
   // Other past opportunities.
   {
     title: 'Meal delivery route',
+    image: 'meal-service',
     description: 'Deliver hot meals to homebound neighbors.',
     opportunityType: 'in-person',
     location: 'Meals on Wheels hub',
@@ -256,6 +272,7 @@ export const demoOpportunities: DemoOpportunity[] = [
   },
   {
     title: 'Virtual tutoring night',
+    image: 'virtual-session',
     description: 'Help high schoolers with algebra and essays over video.',
     opportunityType: 'virtual',
     location: null,
@@ -268,6 +285,7 @@ export const demoOpportunities: DemoOpportunity[] = [
   },
   {
     title: 'Blood drive check-in desk',
+    image: 'blood-drive',
     description: 'Greet donors, check them in, and hand out snacks.',
     opportunityType: 'in-person',
     location: 'Main office lobby',

@@ -53,6 +53,21 @@ describe('seedDemo', () => {
     );
   });
 
+  it('gives most opportunities a shared demo photo', async () => {
+    await seedDemo(db, tenant.id, now);
+    const seeded = await tenantOpportunities();
+
+    const withPhotos = seeded.filter((o) => o.imageUrl !== null);
+    expect(withPhotos.length).toBeGreaterThan(10);
+    expect(
+      withPhotos.every((o) =>
+        /^https:\/\/[^/]+\.public\.blob\.vercel-storage\.com\/demo-images\/[a-z-]+\.jpg$/.test(
+          o.imageUrl ?? '',
+        ),
+      ),
+    ).toBe(true);
+  });
+
   it('never fills an opportunity past its capacity', async () => {
     await seedDemo(db, tenant.id, now);
 

@@ -12,6 +12,7 @@
     "db:migrate": "dotenv -e .env.local.migrate -- drizzle-kit migrate",
     "db:studio": "dotenv -e .env.local.migrate -- drizzle-kit studio",
     "db:seed": "dotenv -e .env.local.migrate -- tsx src/db/seed.ts",
+    "demo:upload-images": "dotenv -e .env.local -- tsx src/scripts/upload-demo-images.ts",
     "email:samples": "dotenv -e .env.local -v EMAIL_DELIVERY=resend -- tsx src/scripts/test-email.ts",
     "db:seed:demo": "dotenv -e .env.local.migrate -- tsx src/db/seedDemo.ts",
     "db:seed:demo:prod": "dotenv -e .env.neon.production -- tsx src/db/seedDemo.ts",

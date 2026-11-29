@@ -19,6 +19,7 @@ import {
   demoVolunteers,
   realUserSignups,
 } from './demoData';
+import { demoImageUrls } from './demoImages';
 
 type Db = typeof AppDb;
 
@@ -145,6 +146,7 @@ export async function seedDemo(
           description: opportunity.description,
           opportunityType: opportunity.opportunityType,
           location: opportunity.location,
+          imageUrl: opportunity.image ? demoImageUrls[opportunity.image] : null,
           ...schedule,
           mealProvided: meals.length > 0,
           tshirtProvided: opportunity.tshirtProvided ?? false,
